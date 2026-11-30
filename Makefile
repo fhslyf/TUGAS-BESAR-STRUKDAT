@@ -62,6 +62,7 @@ TARGET = bin/$(TARGET_NAME)$(EXE_EXT)
 SRC_DIRS = src libs/imgui
 
 SRCS = src/main.cpp \
+       src/MangaUI.cpp \
        libs/imgui/imgui.cpp \
        libs/imgui/imgui_draw.cpp \
        libs/imgui/imgui_tables.cpp \
