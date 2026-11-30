@@ -63,6 +63,7 @@ SRC_DIRS = src libs/imgui
 
 SRCS = src/main.cpp \
        src/MangaUI.cpp \
+       src/EasterEgg.cpp \
        libs/imgui/imgui.cpp \
        libs/imgui/imgui_draw.cpp \
        libs/imgui/imgui_tables.cpp \
