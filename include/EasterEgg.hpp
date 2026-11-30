@@ -16,4 +16,5 @@ public:
 
     // Fungsi yang akan dipanggil setiap frame untuk me-render tampilan visual pada UI
     virtual void renderUI(SDL_Renderer* renderer) = 0;
+    virtual void stop() {}
 };
