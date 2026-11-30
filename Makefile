@@ -1,8 +1,9 @@
+
 CXX = g++
 TARGET_NAME = kamus_app
 
 ifeq ($(OS),Windows_NT)
-    # Prioritaskan toolchain MSYS2 agar tidak bentrok dengan DLL lain di PATH (misal PostgreSQL/PHP)
+    # Prioritaskan toolchain MSYS2 agar tidak bentrok dengan DLL lain di PATH
     ifneq ($(wildcard C:/msys64/ucrt64/bin/g++.exe),)
         export PATH := C:\msys64\ucrt64\bin;$(PATH)
     else ifneq ($(wildcard C:/msys64/mingw64/bin/g++.exe),)
@@ -62,6 +63,7 @@ TARGET = bin/$(TARGET_NAME)$(EXE_EXT)
 SRC_DIRS = src libs/imgui
 
 SRCS = src/main.cpp \
+       src/EasterEgg.cpp \
        libs/imgui/imgui.cpp \
        libs/imgui/imgui_draw.cpp \
        libs/imgui/imgui_tables.cpp \
