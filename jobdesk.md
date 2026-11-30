@@ -11,9 +11,13 @@ Dokumen ini berisi pembagian tugas (**5 Orang**) dan *timeline* eksekusi **5–6
 | Anggota | Fokus Utama (Role) | Rincian Tugas & Target Deliverable | Estimasi Waktu | Bobot Nilai |
 | :--- | :--- | :--- | :--- | :--- |
 | **Orang 1** | **RBT: Struktur Dasar & Rotasi** | • Membuat `struct Node` (`key`, `translation`, `gimmick`, `color`, `left`, `right`, `parent`) dan kerangka class `RedBlackTree`.<br>• Mengimplementasikan fungsi `leftRotate`, `rightRotate`, fungsi `search` (*case-insensitive*), serta destruktor (`~RedBlackTree`) untuk *memory cleanup* (`delete`). | 2–3 Jam | **40%** (Struktur Data) |
+
 | **Orang 2** | **RBT: Insert & Balancing Fix-up** | • Mengimplementasikan logika BST `insert` biasa yang disambungkan dengan algoritma `insertFixup` (menangani kasus paman merah/hitam agar 5 properti RBT terjaga).<br>• Membuat fungsi pengisian **15–20 kosakata wibu** (`loadVocabulary`) ke dalam 2 pohon RBT (`Wibu ⇄ Indo`). | 2–3 Jam | **40%** (Struktur Data) |
+
 | **Orang 3** | **OOP Gimmick & Aset Multimedia** | • Membuat 3–4 class turunan dari interface abstrak `EasterEgg` (`override renderUI`):<br>  1. `ImageMemeEgg` (menampilkan gambar meme anime).<br>  2. `SpeedLinesEgg` (menggambar garis kecepatan anime dinamis via `ImDrawList`).<br>  3. `AudioEgg` (memutar efek suara *"Nani?!"* / JoJo via `SDL_LoadWAV`).<br>• Menyiapkan aset gambar (`.png`/`.jpg`) dan audio (`.wav`) di folder `assets/`. | 2–3 Jam | **20%** (OOP & Kreativitas) |
+
 | **Orang 4** | **GUI Manga Style & Input Utama** | • Mengubah tema starter template ImGui + SDL2 menjadi gaya **Panel Manga** (hitam-putih, border tegas, latar *speed lines*).<br>• Membuat kotak pencarian (`ImGui::InputText`), tombol **Switch Bahasa (`Wibu ⇄ Indo`)**, tampilan hasil terjemahan, dan pemanggilan `gimmick->renderUI()`.<br>• Menangani pesan *error* jika kata tidak ditemukan agar tidak *crash*. | 2–3 Jam | **25%** (Fungsionalitas GUI) |
+
 | **Orang 5** | **Integrasi, Fitur Bonus & Dokumentasi** | • **Fitur Bonus (+10%):** Menambahkan *Autocomplete* sederhana (menampilkan saran kata yang cocok saat mengetik) atau tampilan visualisasi daftar node/warna RBT di UI.<br>• Mengurus integrasi kode antar anggota (`Git` / penggabungan file) dan memastikan kompilasi berjalan lancar di semua laptop.<br>• Menulis `README.md` (cara build & *cheat sheet* 15 kata kunci) serta merangkum materi QnA untuk seluruh tim. | 2–3 Jam | **15%** (Dokumentasi) + **10%** (Bonus) |
 
 ---

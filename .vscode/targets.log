@@ -1,0 +1,411 @@
+make.exe all --print-data-base --no-builtin-variables --no-builtin-rules --question
+The system cannot find the path specified.
+
+# GNU Make 4.4.1
+# Built for Windows32
+# Copyright (C) 1988-2023 Free Software Foundation, Inc.
+# License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+# This is free software: you are free to change and redistribute it.
+# There is NO WARRANTY, to the extent permitted by law.
+
+# Make data base, printed on Mon Nov 30 10:46:52 2026
+
+# Variables
+
+# environment
+SYSTEMDRIVE = C:
+# environment
+LC_ALL = C
+# environment
+ACSVCPORT = 17532
+# environment
+USERPROFILE = C:\Users\faish
+# environment
+LOCALAPPDATA = C:\Users\faish\AppData\Local
+# environment
+VSCODE_CRASH_REPORTER_PROCESS_TYPE = extensionHost
+# environment
+VSCODE_CWD = C:\Users\faish\AppData\Local\Programs\Microsoft VS Code
+# environment
+CHOCOLATEYINSTALL = C:\ProgramData\chocolatey
+# environment
+SYSTEMROOT = C:\Windows
+# environment
+PROCESSOR_LEVEL = 25
+# environment
+PSMODULEPATH = C:\Program Files\WindowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules
+# default
+MAKE_COMMAND := make.exe
+# automatic
+@D = $(patsubst %/,%,$(patsubst %\,%,$(dir $@)))
+# environment
+CHROME_CRASHPAD_PIPE_NAME = \\.\pipe\crashpad_14476_KFJAZWQHRFJBWHDU
+# environment
+VSCODE_HANDLES_UNCAUGHT_ERRORS = true
+# default
+.VARIABLES := 
+# environment
+EFC_14056_1592913036 = 1
+# automatic
+%D = $(patsubst %/,%,$(patsubst %\,%,$(dir $%)))
+# environment
+VSCODE_NODE_COMPILE_CACHE_ROOT = C:\Users\faish\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\node-compile-cache
+# automatic
+^D = $(patsubst %/,%,$(patsubst %\,%,$(dir $^)))
+# automatic
+%F = $(notdir $%)
+# environment
+VSCODE_CODE_CACHE_PATH = C:\Users\faish\AppData\Roaming\Code\CachedData\661626d0e72f97806550790a98fb87116c9db825
+# environment
+LANG = C
+# default
+.LOADED := 
+# environment
+TMP = C:\Users\faish\AppData\Local\Temp
+# default
+.INCLUDE_DIRS := .
+# environment
+PROCESSOR_ARCHITEW6432 = AMD64
+# makefile
+MAKEFLAGS = pqrR
+# environment
+ONEDRIVE = C:\Users\faish\OneDrive
+# makefile
+CURDIR := c:/Users/faish/Documents/TUGAS-BESAR-STRUKDAT
+# environment
+APPLICATION_INSIGHTS_NO_DIAGNOSTIC_CHANNEL = true
+# makefile (from 'Makefile', line 8)
+SRCS = src/main.cpp libs/imgui/imgui.cpp libs/imgui/imgui_draw.cpp libs/imgui/imgui_tables.cpp libs/imgui/imgui_widgets.cpp libs/imgui/imgui_impl_sdl2.cpp libs/imgui/imgui_impl_sdlrenderer2.cpp
+# environment
+VSCODE_L10N_BUNDLE_LOCATION = 
+# automatic
+*D = $(patsubst %/,%,$(patsubst %\,%,$(dir $*)))
+# environment
+PROGRAMFILES = C:\Program Files (x86)
+# environment
+MFLAGS = -pqrR
+# default
+.SHELLFLAGS := -c
+# environment
+COMMONPROGRAMW6432 = C:\Program Files\Common Files
+# automatic
++D = $(patsubst %/,%,$(patsubst %\,%,$(dir $+)))
+# makefile (from 'Makefile', line 1)
+MAKEFILE_LIST := Makefile
+# automatic
+@F = $(notdir $@)
+# environment
+VSCODE_PID = 14476
+# environment
+IRIDIUMIO = C:\Users\faish\AppData\Local\IridiumIO
+# automatic
+?D = $(patsubst %/,%,$(patsubst %\,%,$(dir $?)))
+# environment
+PATH_CPP = C:\mingw64\bin
+# automatic
+*F = $(notdir $*)
+# environment
+EFC_14056_3789132940 = 1
+# automatic
+<D = $(patsubst %/,%,$(patsubst %\,%,$(dir $<)))
+# environment
+VSCODE_NLS_CONFIG = {"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"C:\\Users\\faish\\AppData\\Local\\Programs\\Microsoft VS Code\\661626d0e7\\resources\\app\\out\\nls.messages.json","locale":"en-us","availableLanguages":{},"regionalLocale":"en-us"}
+# environment
+ONEDRIVECONSUMER = C:\Users\faish\OneDrive
+# default
+MAKE_HOST := Windows32
+# makefile (from 'Makefile', line 16)
+OBJS = $(SRCS:.cpp=.o)
+# environment
+PROGRAMDATA = C:\ProgramData
+# default
+SHELL := sh.exe
+# environment
+EFC_14056_2283032206 = 1
+# environment
+HOMEPATH = \Users\faish
+# default
+MAKECMDGOALS := all
+# environment
+ACSETUPSVCPORT = 23210
+# environment
+DRIVERDATA = C:\Windows\System32\Drivers\DriverData
+# makefile (from 'Makefile', line 6)
+SRC_DIRS = src libs/imgui
+# environment
+COMSPEC = C:\Windows\system32\cmd.exe
+# environment
+WINDIR = C:\Windows
+# environment
+MAKELEVEL := 0
+# default
+MAKE = $(MAKE_COMMAND)
+# environment
+PATH = C:\php;C:\Program Files\PostgreSQL\18\bin;C:\msys64\ucrt64\bin.;C:\Users\faish\Downloads\i686-elf-tools-master;C:\Users\faish\AppData\Local\bin\NASM;C:\Python315\Scripts\;C:\Python315\;C:\ProgramData\Oracle\Java\javapath;C:\Windows\System32;C:\msys64\ucrt64\bin;C:\Program Files\dotnet\;C:\ProgramData\chocolatey\bin;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\nodejs\;C:\Program Files\CMake\bin;C:\Program Files\Git\cmd;C:\Program Files\WSL\;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\php;C:\Users\faish\AppData\Local\agy\bin;C:\Users\faish\.config\herd-lite\bin;C:\Users\faish\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\faish\AppData\Local\Programs\Python\Python310\;C:\Users\faish\AppData\Local\Microsoft\WindowsApps;C:\Users\faish\.dotnet\tools;C:\Users\faish\AppData\Local\Programs\Ollama;C:\Users\faish\AppData\Local\Python\bin;C:\Users\faish\AppData\Local\Microsoft\WinGet\Links;C:\Users\faish\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\faish\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\faish\AppData\Roaming\npm;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Users\faish\AppData\Local\spicetify;C:\Users\faish\AppData\Local\GitHubDesktop\bin;C:\Users\faish\AppData\Local\Microsoft\WinGet\Packages\ezwinports.make_Microsoft.Winget.Source_8wekyb3d8bbwe\bin;;C:\Users\faish\AppData\Local\Programs\DockerDesktop\resources\bin
+# environment
+COMPUTERNAME = FAISHALYUSUF
+# default
+MAKEFILES := 
+# automatic
+^F = $(notdir $^)
+# environment
+PROMPT = $P$G
+# environment
+CHOCOLATEYLASTPATHUPDATE = 134184887339450024
+# environment
+AVR32_HOME = C:\WinAVR
+# environment
+LOGONSERVER = \\FAISHALYUSUF
+# environment
+USERNAME = faish
+# environment
+COMMONPROGRAMFILES = C:\Program Files (x86)\Common Files
+# environment
+EFC_14056_1262719628 = 1
+# automatic
+?F = $(notdir $?)
+# environment
+PROGRAMW6432 = C:\Program Files
+# environment
+PATHEXT = .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW
+# automatic
++F = $(notdir $+)
+# environment
+USERDOMAIN = FAISHALYUSUF
+# 'override' directive
+GNUMAKEFLAGS := 
+# environment
+OS = Windows_NT
+# makefile
+.DEFAULT_GOAL := all
+# default
+MAKE_VERSION := 4.4.1
+# environment
+RLSSVCPORT = 22112
+# environment
+PROGRAMFILES(X86) = C:\Program Files (x86)
+# makefile (from 'Makefile', line 3)
+LDFLAGS = $(shell pkg-config --libs sdl2 2>/dev/null || echo "-lSDL2") -ldl
+# environment
+USERDOMAIN_ROAMINGPROFILE = FAISHALYUSUF
+# environment
+NUMBER_OF_PROCESSORS = 16
+# environment
+PUBLIC = C:\Users\Public
+# environment
+APPDATA = C:\Users\faish\AppData\Roaming
+# environment
+HOMEDRIVE = C:
+# environment
+PROCESSOR_ARCHITECTURE = x86
+# environment
+VSCODE_NODE_COMPILE_CACHE_KIND = extension-host
+# environment
+ OPENSSL_IA32CAP = ~0X20000000
+# environment
+COMMONPROGRAMFILES(X86) = C:\Program Files (x86)\Common Files
+# environment
+ELECTRON_RUN_AS_NODE = 1
+# environment
+TEMP = C:\Users\faish\AppData\Local\Temp
+# environment
+VSCODE_IPC_HOOK = \\.\pipe\f078b555-1.148.0-main-sock
+# default
+.RECIPEPREFIX := 
+# automatic
+<F = $(notdir $<)
+# default
+SUFFIXES := 
+# environment
+ALLUSERSPROFILE = C:\ProgramData
+# makefile (from 'Makefile', line 5)
+TARGET = bin/kamus_app
+# environment
+SESSIONNAME = Console
+# environment
+EFC_14056_4126798990 = 1
+# makefile (from 'Makefile', line 2)
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui $(shell pkg-config --cflags sdl2 2>/dev/null || echo "-I/usr/include/SDL2")
+# default
+.FEATURES := target-specific order-only second-expansion else-if shortest-stem undefine oneshell nocomment grouped-target extra-prereqs notintermediate shell-export archives jobserver output-sync load dospaths
+# environment
+PROCESSOR_REVISION = 4401
+# makefile (from 'Makefile', line 1)
+CXX = g++
+# environment
+VSCODE_ESM_ENTRYPOINT = vs/workbench/api/node/extensionHostProcess
+# environment
+PROCESSOR_IDENTIFIER = AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD
+# variable set hash-table stats:
+# Load=112/1024=11%, Rehash=0, Collisions=18/153=12%
+
+# Pattern-specific Variable Values
+
+# No pattern-specific variable values.
+
+# Directories
+
+# src (key c:/Users/faish/Documents/TUGAS-BESAR-STRUKDAT/src, mtime 1796006747): 3 files, no impossibilities so far.
+# . (key c:/Users/faish/Documents/TUGAS-BESAR-STRUKDAT, mtime 1796006797): 15 files, no impossibilities.
+
+# 18 files, no impossibilities in 2 directories.
+
+# Implicit Rules
+
+%.o: %.cpp
+#  recipe to execute (from 'Makefile', line 29):
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# 1 implicit rules, 0 (0.0%) terminal.
+# Files
+
+# Not a target:
+libs/imgui/imgui_widgets.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+libs/imgui/imgui_draw.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+Makefile:
+#  Implicit rule search has been done.
+#  File is secondary (prerequisite of .SECONDARY).
+#  Last modified 2026-11-30 10:45:47
+#  File has been updated.
+#  Successfully updated.
+
+# Not a target:
+src/main.cpp:
+#  Implicit rule search has been done.
+#  File is secondary (prerequisite of .SECONDARY).
+#  Last modified 2026-11-30 10:45:47
+#  File has been updated.
+#  Successfully updated.
+
+clean:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 35):
+	rm -rf bin $(OBJS)
+
+# Not a target:
+libs/imgui/imgui.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+libs/imgui/imgui_impl_sdlrenderer2.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+libs/imgui/imgui_tables.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+libs/imgui/imgui_impl_sdl2.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# 'override' directive
+src/main.o: .SHELLSTATUS := 0
+src/main.o: src/main.cpp
+#  Implicit rule search has been done.
+#  Implicit/static pattern stem: 'src/main'
+#  File does not exist.
+#  File has been updated.
+#  Needs to be updated (-q is set).
+# automatic
+# @ := src/main.o
+# automatic
+# * := src/main
+# automatic
+# < := src/main.cpp
+# automatic
+# + := src/main.cpp
+# automatic
+# % := 
+# automatic
+# ^ := src/main.cpp
+# automatic
+# ? := src/main.cpp
+# automatic
+# | := 
+# variable set hash-table stats:
+# Load=9/32=28%, Rehash=0, Collisions=1/19=5%
+#  recipe to execute (from 'Makefile', line 29):
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Not a target:
+.DEFAULT:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+all: bin/kamus_app
+#  Phony target (prerequisite of .PHONY).
+#  Command line target.
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has been updated.
+#  Needs to be updated (-q is set).
+# variable set hash-table stats:
+# Load=0/32=0%, Rehash=0, Collisions=0/8=0%
+
+run: bin/kamus_app
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 32):
+	@./$(TARGET)
+
+bin/kamus_app: src/main.o libs/imgui/imgui.o libs/imgui/imgui_draw.o libs/imgui/imgui_tables.o libs/imgui/imgui_widgets.o libs/imgui/imgui_impl_sdl2.o libs/imgui/imgui_impl_sdlrenderer2.o
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has been updated.
+#  Needs to be updated (-q is set).
+# variable set hash-table stats:
+# Load=0/32=0%, Rehash=0, Collisions=0/8=0%
+#  recipe to execute (from 'Makefile', line 21):
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+	@echo "=========================================================="
+	@echo "Build Sukses! Jalankan aplikasi dengan: ./bin/kamus_app"
+	@echo "atau ketik: make run"
+	@echo "=========================================================="
+
+.PHONY: all run clean
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# files hash-table stats:
+# Load=16/1024=2%, Rehash=0, Collisions=0/44=0%
+# VPATH Search Paths
+
+# No 'vpath' search paths.
+
+# No general ('VPATH' variable) search path.
+
+# strcache buffers: 1 (0) / strings = 34 / storage = 389 B / avg = 11 B
+# current buf: size = 8174 B / used = 389 B / count = 34 / avg = 11 B
+
+# strcache performance: lookups = 53 / hit rate = 35%
+# hash-table stats:
+# Load=34/8192=0%, Rehash=0, Collisions=0/53=0%
+# Finished Make data base on Mon Nov 30 10:46:52 2026
+
+ 

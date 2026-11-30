@@ -1,0 +1,38 @@
+make.exe --dry-run --always-make --keep-going --print-directory
+make: Entering directory 'c:/Users/faish/Documents/TUGAS-BESAR-STRUKDAT'
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -c src/main.cpp -o src/main.o
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -c libs/imgui/imgui.cpp -o libs/imgui/imgui.o
+ 
+The system cannot find the path specified.
+The system cannot find the path specified.
+
+The system cannot find the path specified.
+The system cannot find the path specified.
+
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -c libs/imgui/imgui_draw.cpp -o libs/imgui/imgui_draw.o
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -c libs/imgui/imgui_tables.cpp -o libs/imgui/imgui_tables.o
+ 
+The system cannot find the path specified.
+
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -c libs/imgui/imgui_widgets.cpp -o libs/imgui/imgui_widgets.o
+ 
+The system cannot find the path specified.
+
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -c libs/imgui/imgui_impl_sdl2.cpp -o libs/imgui/imgui_impl_sdl2.o
+ 
+The system cannot find the path specified.
+
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -c libs/imgui/imgui_impl_sdlrenderer2.cpp -o libs/imgui/imgui_impl_sdlrenderer2.o
+ 
+The system cannot find the path specified.
+
+The system cannot find the path specified.
+
+mkdir -p bin
+g++ -std=c++17 -Wall -Wextra -O2 -Iinclude -Ilibs -Ilibs/imgui "-I/usr/include/SDL2" -o bin/kamus_app src/main.o libs/imgui/imgui.o libs/imgui/imgui_draw.o libs/imgui/imgui_tables.o libs/imgui/imgui_widgets.o libs/imgui/imgui_impl_sdl2.o libs/imgui/imgui_impl_sdlrenderer2.o "-lSDL2" -ldl
+echo "=========================================================="
+echo "Build Sukses! Jalankan aplikasi dengan: ./bin/kamus_app"
+echo "atau ketik: make run"
+echo "=========================================================="
+make: Leaving directory 'c:/Users/faish/Documents/TUGAS-BESAR-STRUKDAT'
+ 
