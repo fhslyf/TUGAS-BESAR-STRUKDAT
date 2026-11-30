@@ -1,20 +1,20 @@
 #pragma once
 
+#include <iostream>
+#include <cctype>
 #include <string>
 #include "EasterEgg.hpp"
 
 /**
  * ============================================================================
- * SKELETON RED-BLACK TREE (UNTUK KELOMPOK JALUR RBT)
+ * RED-BLACK TREE (Kelompok 4 - Wibu & Otaku Sanctuary)
  * ============================================================================
- * Mahasiswa WAJIB mengimplementasikan seluruh algoritma RBT sendiri dari nol:
- * 1. Struct/Class Node (key, translation, pointer EasterEgg, color RED/BLACK, parent, left, right)
- * 2. Operasi Rotasi Kiri (Left Rotation) & Rotasi Kanan (Right Rotation)
- * 3. Prosedur Penyeimbangan Insert (Insert Fix-Up) untuk mematuhi 5 aturan RBT
- * 4. Algoritma Pencarian (Search) dengan efisiensi O(log N)
- * 5. Destruktor untuk membersihkan seluruh node dari memori (delete)
- *
- * DILARANG MENGGUNAKAN std::map / std::set DARI STL!
+ * Dibuat dari nol tanpa std::map / std::set:
+ * 1. Struct Node (key, translation, gimmick, color, parent, left, right)
+ * 2. Rotasi Kiri & Kanan                          [Orang 1]
+ * 3. Insert + Insert Fix-Up (5 properti RBT)       [Orang 2]
+ * 4. Search O(log N) case-insensitive              [Orang 1]
+ * 5. Destruktor pembersih memori (delete)          [Orang 1]
  */
 enum Color {
     RED,
@@ -26,44 +26,106 @@ struct Node {
     std::string translation;
     EasterEgg* gimmick;
     Color color;
+    Node* parent;
     Node* left;
     Node* right;
-    Node* parent;
 
-    Node(const std::string& k, const std::string& t, EasterEgg* g = nullptr)
-        : key(k), translation(t), gimmick(g), color(RED),
-          left(nullptr), right(nullptr), parent(nullptr) {}
+    Node(const std::string& k,
+         const std::string& tr,
+         EasterEgg* gm = nullptr,
+         Color c = RED,
+         Node* p = nullptr,
+         Node* l = nullptr,
+         Node* r = nullptr)
+        : key(k), translation(tr), gimmick(gm), color(c), parent(p), left(l), right(r) {}
 };
 
 class RedBlackTree {
+public:
+    using Color = ::Color;
+    using Node = ::Node;
+
 private:
     Node* root;
 
-    // Helper: ubah string menjadi huruf kecil (case-insensitive)
-    static std::string toLower(const std::string& s) {
-        std::string res = s;
-        for (size_t i = 0; i < res.size(); ++i) {
-            if (res[i] >= 'A' && res[i] <= 'Z') {
-                res[i] = static_cast<char>(res[i] - 'A' + 'a');
-            }
+    static std::string toLower(const std::string& text) {
+        std::string result = text;
+        for (char& ch : result) {
+            ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
         }
-        return res;
+        return result;
     }
 
-    // implementasikan leftRotate & rightRotate
-    // cuma stub kosong biar kode Orang 2 bisa dicompile
+    // ========================================================================
+    // [ORANG 1] Post-order traversal untuk membersihkan memori
+    // ========================================================================
+    void destroyTree(Node* node) {
+        if (node == nullptr) {
+            return;
+        }
+        destroyTree(node->left);
+        destroyTree(node->right);
+        delete node;
+    }
+
+    // [ORANG 1] Rotasi kiri di sekitar node x
     void leftRotate(Node* x) {
-        // TODO [ORANG 1]: Implementasikan rotasi kiri
-        (void)x;
+        if (x == nullptr || x->right == nullptr) {
+            return;
+        }
+
+        Node* y = x->right;
+        x->right = y->left;
+
+        if (y->left != nullptr) {
+            y->left->parent = x;
+        }
+
+        y->parent = x->parent;
+
+        if (x->parent == nullptr) {
+            root = y;
+        } else if (x == x->parent->left) {
+            x->parent->left = y;
+        } else {
+            x->parent->right = y;
+        }
+
+        y->left = x;
+        x->parent = y;
     }
 
+    // [ORANG 1] Rotasi kanan di sekitar node y
     void rightRotate(Node* y) {
-        // TODO [ORANG 1]: Implementasikan rotasi kanan
-        (void)y;
+        if (y == nullptr || y->left == nullptr) {
+            return;
+        }
+
+        Node* x = y->left;
+        y->left = x->right;
+
+        if (x->right != nullptr) {
+            x->right->parent = y;
+        }
+
+        x->parent = y->parent;
+
+        if (y->parent == nullptr) {
+            root = x;
+        } else if (y == y->parent->right) {
+            y->parent->right = x;
+        } else {
+            y->parent->left = x;
+        }
+
+        x->right = y;
+        y->parent = x;
     }
-    
-    // (Insert Fix-Up)
-    // Menangani Red-Red Violation (Kasus Paman Merah & Paman Hitam)
+
+    // ========================================================================
+    // [ORANG 2] Insert Fix-Up: menangani Red-Red Violation
+    // (Kasus Paman Merah & Paman Hitam)
+    // ========================================================================
     void insertFixup(Node* z) {
         while (z != root && z->parent != nullptr && z->parent->color == RED) {
             Node* parent = z->parent;
@@ -74,14 +136,14 @@ private:
             if (parent == grandparent->left) {
                 Node* uncle = grandparent->right;
 
-                // Kasus 1: Paman berwarna MERAH -> Recoloring
+                // Kasus 1: Paman MERAH -> Recoloring
                 if (uncle != nullptr && uncle->color == RED) {
                     parent->color = BLACK;
                     uncle->color = BLACK;
                     grandparent->color = RED;
                     z = grandparent;
                 } else {
-                    // Kasus 2: Paman HITAM & z adalah anak KANAN (Zig-Zag / Segitiga)
+                    // Kasus 2: Paman HITAM & z anak KANAN (Zig-Zag / Segitiga)
                     if (z == parent->right) {
                         z = parent;
                         leftRotate(z);
@@ -90,7 +152,7 @@ private:
                             grandparent = (parent != nullptr) ? parent->parent : nullptr;
                         }
                     }
-                    // Kasus 3: Paman HITAM & z adalah anak KIRI (Garis Lurus)
+                    // Kasus 3: Paman HITAM & z anak KIRI (Garis Lurus)
                     if (parent != nullptr) {
                         parent->color = BLACK;
                     }
@@ -104,14 +166,14 @@ private:
             else {
                 Node* uncle = grandparent->left;
 
-                // Kasus 1: Paman berwarna MERAH -> Recoloring
+                // Kasus 1: Paman MERAH -> Recoloring
                 if (uncle != nullptr && uncle->color == RED) {
                     parent->color = BLACK;
                     uncle->color = BLACK;
                     grandparent->color = RED;
                     z = grandparent;
                 } else {
-                    // Kasus 2: Paman HITAM & z adalah anak KIRI (Zig-Zag / Segitiga)
+                    // Kasus 2: Paman HITAM & z anak KIRI (Zig-Zag / Segitiga)
                     if (z == parent->left) {
                         z = parent;
                         rightRotate(z);
@@ -120,7 +182,7 @@ private:
                             grandparent = (parent != nullptr) ? parent->parent : nullptr;
                         }
                     }
-                    // Kasus 3: Paman HITAM & z adalah anak KANAN (Garis Lurus)
+                    // Kasus 3: Paman HITAM & z anak KANAN (Garis Lurus)
                     if (parent != nullptr) {
                         parent->color = BLACK;
                     }
@@ -132,23 +194,27 @@ private:
             }
         }
 
-        // Properti 2 RBT: Root WAJIB selalu berwarna HITAM
+        // Properti 2 RBT: Root WAJIB selalu HITAM
         if (root != nullptr) {
             root->color = BLACK;
         }
     }
 
 public:
-    RedBlackTree() : root(nullptr) {
-        // Inisialisasi tree kosong
-    }
+    RedBlackTree() : root(nullptr) {}
 
     ~RedBlackTree() {
-        // Bersihkan seluruh node dengan rekursif / post-order traversal (delete)
+        destroyTree(root);
+        root = nullptr;
     }
 
-    //  BST Insert + Panggilan RBT Insert Fix-Up
+    Node* getRoot() const {
+        return root;
+    }
 
+    // ========================================================================
+    // [ORANG 2] BST Insert (case-insensitive) + panggil Insert Fix-Up
+    // ========================================================================
     bool insert(const std::string& key, const std::string& translation, EasterEgg* gimmick = nullptr) {
         std::string normalizedKey = toLower(key);
         if (normalizedKey.empty()) {
@@ -158,49 +224,67 @@ public:
         Node* y = nullptr;
         Node* x = root;
 
-        // 1. Cari posisi sisip seperti Binary Search Tree (BST) biasa
+        // 1. Cari posisi sisip seperti BST biasa
         while (x != nullptr) {
             y = x;
-            if (normalizedKey == x->key) {
-                // Jika kata sudah ada, perbarui terjemahan & gimmick tanpa duplikasi node
+            std::string currentKey = toLower(x->key);
+            if (normalizedKey == currentKey) {
+                // Kata sudah ada: perbarui terjemahan & gimmick tanpa duplikasi node
                 x->translation = translation;
                 if (gimmick != nullptr) {
                     x->gimmick = gimmick;
                 }
                 return false;
-            } else if (normalizedKey < x->key) {
+            } else if (normalizedKey < currentKey) {
                 x = x->left;
             } else {
                 x = x->right;
             }
         }
 
-        // 2. Alokasi node baru (warna awal selalu RED)
-        Node* newNode = new Node(normalizedKey, translation, gimmick);
-        newNode->parent = y;
+        // 2. Alokasi node baru (warna awal RED)
+        Node* newNode = new Node(normalizedKey, translation, gimmick, RED, y, nullptr, nullptr);
 
         if (y == nullptr) {
             root = newNode;
-        } else if (normalizedKey < y->key) {
+        } else if (normalizedKey < toLower(y->key)) {
             y->left = newNode;
         } else {
             y->right = newNode;
         }
 
-        // 3. Seimbangkan pohon dengan RBT Insert Fix-Up
+        // 3. Seimbangkan pohon
         insertFixup(newNode);
         return true;
     }
 
-    // Cari kata pada RBT
+    // ========================================================================
+    // [ORANG 1] Pencarian O(log N) case-insensitive
+    // ========================================================================
     bool search(const std::string& key, std::string& outTranslation, EasterEgg*& outGimmick) {
-        // [TUGAS ORANG 1]: Implementasikan pencarian O(log N) case-insensitive
-        (void)key; (void)outTranslation; (void)outGimmick;
+        std::string targetLower = toLower(key);
+        Node* curr = root;
+
+        while (curr != nullptr) {
+            std::string currLower = toLower(curr->key);
+
+            if (targetLower == currLower) {
+                outTranslation = curr->translation;
+                outGimmick = curr->gimmick;
+                return true;
+            } else if (targetLower < currLower) {
+                curr = curr->left;
+            } else {
+                curr = curr->right;
+            }
+        }
         return false;
     }
 };
 
-// 20 Kosakata Wibu ke 2 Pohon RBT (Wibu Indo)
+// ============================================================================
+// [ORANG 2] 21 Kosakata Wibu ke 2 Pohon RBT (Wibu <-> Indo)
+// ============================================================================
 struct VocabPair {
     const char* wibuKey;
     const char* indoTranslation;
@@ -229,12 +313,17 @@ inline void loadVocabulary(RedBlackTree& wibuToIndo, RedBlackTree& indoToWibu) {
         {"filler",     "Episode tambahan anime yang tidak ada di alur cerita asli manga", "episode selingan", "Filler (episode di luar cerita utama manga)"},
         {"opening",    "Lagu dan animasi pembuka di awal episode anime",             "lagu pembuka",     "Opening / OP (lagu pembuka anime)"},
         {"cosplay",    "Hobi menggunakan kostum dan memerankan karakter anime/manga/gim", "kostum karakter", "Cosplay (Costume Play)"},
-        {"gacha",      "Sistem undian acak untuk mendapatkan karakter atau item langka", "undian acak",   "Gacha (mekanisme tarikan berhadiah acak)"}
+        {"gacha",      "Sistem undian acak untuk mendapatkan karakter atau item langka", "undian acak",   "Gacha (mekanisme tarikan berhadiah acak)"},
+        {"femboy",     "Laki-laki yang secara sengaja mengadopsi penampilan, gaya busana, atau perilaku yang secara tradisional dianggap feminin.", "cowok feminin", "Femboy (laki-laki berpenampilan feminin)"}
     };
 
     const size_t count = sizeof(vocabList) / sizeof(vocabList[0]);
     for (size_t i = 0; i < count; ++i) {
-        wibuToIndo.insert(vocabList[i].wibuKey, vocabList[i].indoTranslation, nullptr);
-        indoToWibu.insert(vocabList[i].indoKey, vocabList[i].wibuTranslation, nullptr);
+        if (vocabList[i].wibuKey && vocabList[i].indoTranslation) {
+            wibuToIndo.insert(vocabList[i].wibuKey, vocabList[i].indoTranslation, nullptr);
+        }
+        if (vocabList[i].indoKey && vocabList[i].wibuTranslation) {
+            indoToWibu.insert(vocabList[i].indoKey, vocabList[i].wibuTranslation, nullptr);
+        }
     }
 }
