@@ -1,54 +1,44 @@
-# ⚡ Panduan Eksekusi Kebut 1 Malam: Kamus Gimmick Wibu (Kelompok 4)
+# ⚡ Panduan Eksekusi Kebut 1 Malam: Kamus Gimmick Wibu (5 Orang)
 
-Dokumen ini berisi pembagian tugas (**4 Orang**) dan *timeline* eksekusi **6 Jam** untuk menyelesaikan Tugas Besar Praktikum Struktur Data (**Red-Black Tree + GUI Manga + OOP Easter Egg**).
+Dokumen ini berisi pembagian tugas (**5 Orang**) dan *timeline* eksekusi **5–6 Jam** untuk menyelesaikan Tugas Besar Praktikum Struktur Data (**Red-Black Tree + GUI Manga + OOP Easter Egg**).
 
-> **Strategi Utama:** Gunakan *starter template* **Dear ImGui + SDL2** bawaan repositori dan lakukan pengerjaan secara paralel menggunakan kontrak *header file* agar tidak ada anggota yang saling menunggu.
-
----
-
-## 👥 Pembagian Tugas (4 Orang)
-
-| Anggota | Fokus Utama | Rincian Tugas & Target Deliverable | Estimasi Waktu | Bobot Nilai |
-| :--- | :--- | :--- | :---: | :---: |
-| **Orang 1** | **Struktur Data RBT (Core)** | • Membuat `struct Node` (`key`, `translation`, `gimmick`, `color`, `left`, `right`, `parent`) dan `class RedBlackTree` dari nol (tanpa STL map/set).<br>• Mengimplementasikan `insert`, `search` (case-insensitive), `leftRotate`, `rightRotate`, dan `insertFixup`.<br>• Membuat destruktor (`~RedBlackTree`) untuk menghapus semua node dengan `delete` (bebas *memory leak*).<br>• *(Opsional)* Fungsi *prefix search* untuk autocomplete. | 3–4 Jam | **40%** |
-| **Orang 2** | **OOP Gimmick & Aset** | • Membuat minimal 3 class turunan dari `EasterEgg` (`override renderUI`):<br>  1. `ImageMemeEgg`: Menampilkan gambar meme/karakter anime.<br>  2. `SpeedLinesEgg`: Menggambar animasi garis kecepatan (*speed lines*) menggunakan `ImDrawList` bawaan ImGui.<br>  3. `AudioEgg`: Memutar efek suara (*"Nani?!"* / JoJo *"To be continued"*) menggunakan `SDL_LoadWAV` & `SDL_OpenAudioDevice`.<br>• Menyiapkan aset gambar (`.png`/`.jpg`) dan audio (`.wav`) di folder `assets/`. | 2–3 Jam | **20%** |
-| **Orang 3** | **GUI Manga & Integrasi Input** | • Mengubah tema starter template ImGui + SDL2 menjadi gaya **panel manga** (hitam-putih, border tegas, latar *speed lines* statis).<br>• Membuat input pencarian (`ImGui::InputText`), tombol **Switch Bahasa (`Wibu ⇄ Indo`)**, kotak hasil terjemahan, dan pemanggilan `node->gimmick->renderUI()`.<br>• Menangani kondisi *"Kata tidak ditemukan"* tanpa menyebabkan aplikasi *crash*. | 2–3 Jam | **25%** |
-| **Orang 4** | **Data Kamus, Build & Dokumentasi** | • Menyusun minimal **15–20 kosakata wibu/otaku** (`isekai`, `tsundere`, `nakama`, `chuunibyou`, `senpai`, `waifu`, `wibu`, dll) beserta artinya.<br>• Mengisi 2 pohon RBT (`rbtWibuToIndo` dan `rbtIndoToWibu`) agar fitur *switch* bahasa berjalan bolak-balik.<br>• Memastikan kompilasi (`Makefile` / `CMakeLists.txt`) berjalan lancar di semua laptop.<br>• Menulis `README.md` berisi cara build dan **Cheat Sheet Kata Kunci** serta rangkuman penjelasan kode untuk QnA. | 2–3 Jam | **15%** |
+> **Strategi Utama:** Dengan 5 orang, tugas berat seperti **Red-Black Tree** dan **GUI + Fitur Bonus** bisa dipecah agar lebih cepat selesai dan lebih aman dari risiko *bug* saat demo.
 
 ---
 
-## ⏱️ Timeline Eksekusi (Total 6 Jam)
+## 👥 Pembagian Tugas (5 Orang)
 
-### 1. Jam ke-1: Setup & Kontrak Interface (45 Menit)
-- Pastikan semua laptop bisa menjalankan `make run` pada repositori *starter template*.
-- Sepakati nama file dan fungsi utama sebelum mulai menulis kode di file masing-masing:
-  - `include/EasterEgg.hpp` (Orang 2)
-  - `include/RedBlackTree.hpp` & `src/RedBlackTree.cpp` (Orang 1)
-  - `src/main.cpp` (Orang 3 & Orang 4)
-
-### 2. Jam ke-2 s.d. Jam ke-4: Pengerjaan Paralel (3 Jam)
-- **Orang 1** fokus penuh menyelesaikan algoritma penyeimbangan RBT (`leftRotate`, `rightRotate`, `insertFixup`) dan mengujinya via terminal (`std::cout`).
-- **Orang 2** membuat class turunan `EasterEgg` dan menyiapkan file aset (`.png` dan `.wav`).
-- **Orang 3** mendesain layout GUI manga menggunakan data *dummy* sementara agar tidak perlu menunggu RBT selesai.
-- **Orang 4** menyusun 15+ entri kosakata wibu + pasangan gimmick-nya, serta mulai menyusun draf `README.md`.
-
-### 3. Jam ke-5: Penggabungan Kode & Testing (1 Jam)
-- Gabungkan kode dari seluruh cabang (*branch*) ke `main`.
-- Hubungkan GUI (Orang 3) dengan RBT asli (Orang 1) dan daftar kosakata (Orang 4).
-- **Checklist Pengujian Wajib:**
-  - [ ] Semua 15+ kata kunci menampilkan arti dan memicu Easter Egg dengan benar.
-  - [ ] Pencarian bersifat *case-insensitive* (`ISEKAI`, `isekai`, `Isekai` menghasilkan output sama).
-  - [ ] Tombol *switch* bahasa (`Wibu ⇄ Indo`) berfungsi akurat.
-  - [ ] Memasukkan kata yang tidak terdaftar tidak menyebabkan *Segmentation Fault*.
-
-### 4. Jam ke-6: Briefing & Simulasi QnA (45 Menit)
-- **Orang 1** menjelaskan alur rotasi RBT dan manajemen pointer (`new`/`delete`) kepada seluruh anggota.
-- **Orang 2** menjelaskan konsep *Inheritance* dan *Polymorphism* (`virtual void renderUI`) kepada seluruh anggota.
-- **Orang 4** memastikan `README.md` sudah memuat cara build dan daftar *cheat sheet* kata kunci gimmick.
+| Anggota | Fokus Utama (Role) | Rincian Tugas & Target Deliverable | Estimasi Waktu | Bobot Nilai |
+| :--- | :--- | :--- | :--- | :--- |
+| **Orang 1** | **RBT: Struktur Dasar & Rotasi** | • Membuat `struct Node` (`key`, `translation`, `gimmick`, `color`, `left`, `right`, `parent`) dan kerangka class `RedBlackTree`.<br>• Mengimplementasikan fungsi `leftRotate`, `rightRotate`, fungsi `search` (*case-insensitive*), serta destruktor (`~RedBlackTree`) untuk *memory cleanup* (`delete`). | 2–3 Jam | **40%** (Struktur Data) |
+| **Orang 2** | **RBT: Insert & Balancing Fix-up** | • Mengimplementasikan logika BST `insert` biasa yang disambungkan dengan algoritma `insertFixup` (menangani kasus paman merah/hitam agar 5 properti RBT terjaga).<br>• Membuat fungsi pengisian **15–20 kosakata wibu** (`loadVocabulary`) ke dalam 2 pohon RBT (`Wibu ⇄ Indo`). | 2–3 Jam | **40%** (Struktur Data) |
+| **Orang 3** | **OOP Gimmick & Aset Multimedia** | • Membuat 3–4 class turunan dari interface abstrak `EasterEgg` (`override renderUI`):<br>  1. `ImageMemeEgg` (menampilkan gambar meme anime).<br>  2. `SpeedLinesEgg` (menggambar garis kecepatan anime dinamis via `ImDrawList`).<br>  3. `AudioEgg` (memutar efek suara *"Nani?!"* / JoJo via `SDL_LoadWAV`).<br>• Menyiapkan aset gambar (`.png`/`.jpg`) dan audio (`.wav`) di folder `assets/`. | 2–3 Jam | **20%** (OOP & Kreativitas) |
+| **Orang 4** | **GUI Manga Style & Input Utama** | • Mengubah tema starter template ImGui + SDL2 menjadi gaya **Panel Manga** (hitam-putih, border tegas, latar *speed lines*).<br>• Membuat kotak pencarian (`ImGui::InputText`), tombol **Switch Bahasa (`Wibu ⇄ Indo`)**, tampilan hasil terjemahan, dan pemanggilan `gimmick->renderUI()`.<br>• Menangani pesan *error* jika kata tidak ditemukan agar tidak *crash*. | 2–3 Jam | **25%** (Fungsionalitas GUI) |
+| **Orang 5** | **Integrasi, Fitur Bonus & Dokumentasi** | • **Fitur Bonus (+10%):** Menambahkan *Autocomplete* sederhana (menampilkan saran kata yang cocok saat mengetik) atau tampilan visualisasi daftar node/warna RBT di UI.<br>• Mengurus integrasi kode antar anggota (`Git` / penggabungan file) dan memastikan kompilasi berjalan lancar di semua laptop.<br>• Menulis `README.md` (cara build & *cheat sheet* 15 kata kunci) serta merangkum materi QnA untuk seluruh tim. | 2–3 Jam | **15%** (Dokumentasi) + **10%** (Bonus) |
 
 ---
 
-## 💡 Tips Anti-Gagal Kebut 1 Malam
-1. **Gunakan Format `.wav` untuk Audio:** SDL2 mendukung pemutaran file `.wav` secara langsung tanpa perlu menginstal library eksternal tambahan seperti `SDL_mixer`.
-2. **Manfaatkan `ImDrawList` untuk Efek Visual:** Untuk efek *speed lines* anime, gunakan fungsi gambar garis `ImGui::GetWindowDrawList()->AddLine(...)` agar ringan dan tidak bergantung pada file gambar eksternal.
-3. **Pisahkan File Kode:** Hindari mengedit `main.cpp` secara bersamaan oleh lebih dari 1 orang untuk mencegah *merge conflict* di Git.
+## ⏱️ Timeline Eksekusi (Target 5–6 Jam)
+
+1. **Jam ke-1 (Setup & Kontrak Header — 30 Menit):**
+   * Pastikan kelima laptop berhasil menjalankan `make run` pada starter template.
+   * Sepakati nama file dan fungsi di `Node.hpp`, `RedBlackTree.hpp`, dan `EasterEgg.hpp` agar Orang 1 & 2 (tim RBT) dan Orang 3 & 4 (tim UI/Gimmick) bisa kerja paralel.
+2. **Jam ke-2 s.d. Jam ke-3 (Pengerjaan Paralel):**
+   * **Orang 1 & 2** berpasangan menyelesaikan RBT dan memverifikasinya lewat `std::cout` di terminal terlebih dahulu.
+   * **Orang 3** fokus merakit class `EasterEgg` dan menyiapkan aset gambar/suara.
+   * **Orang 4 & 5** membangun tampilan Manga UI menggunakan data *dummy* sementara, lalu Orang 5 mulai menyusun `README.md`.
+3. **Jam ke-4 (Penggabungan / Merge Kode):**
+   * Hubungkan RBT asli buatan Orang 1 & 2 ke dalam tampilan UI buatan Orang 4.
+   * Orang 5 menambahkan fitur *autocomplete* dan menguji seluruh skenario (input huruf kapital, kata acak, *switch* bahasa).
+4. **Jam ke-5 (Gladi Resik Demo & Briefing QnA):**
+   * Seluruh anggota wajib memahami cara kerja **rotasi & fix-up RBT** (dijelaskan singkat oleh Orang 1 & 2) serta konsep **Polimorfisme `EasterEgg`** (dijelaskan oleh Orang 3) agar siap menjawab pertanyaan asisten.
+
+---
+
+## ✅ Checklist Sebelum Presentasi / Demo
+
+- [ ] **Bebas STL Map/Set:** Tidak ada `std::map` atau `std::set` di seluruh kode.
+- [ ] **5 Properti RBT Aman:** Root selalu `BLACK`, tidak ada node `RED` bertetangga (`RED-RED`), dan `delete` berjalan di destruktor.
+- [ ] **Polimorfisme Bersih:** Gimmick dipanggil melalui pointer `EasterEgg*` tanpa tumpukan `if-else` berdasarkan nama kata.
+- [ ] **Minimal 15 Kata Khusus Wibu:** Semua kata kunci berfungsi di kedua arah bahasa (`Wibu ⇄ Indo`) dan tercantum di `README.md`.
+- [ ] **Anti-Crash:** Mencari kata yang tidak ada di kamus menampilkan pesan aman tanpa *segmentation fault*.
