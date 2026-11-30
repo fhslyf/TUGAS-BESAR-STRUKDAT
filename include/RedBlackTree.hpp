@@ -1,6 +1,5 @@
 #pragma once
 
-#include <vector>
 #include <iostream>
 #include <cctype>
 #include <string>

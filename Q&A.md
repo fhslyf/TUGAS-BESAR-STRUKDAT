@@ -17,8 +17,6 @@ Program melakukan proses perbaikan atau fix-up. Proses tersebut dapat melibatkan
 Keduanya digunakan untuk memperbaiki struktur pohon tanpa merusak aturan Binary Search Tree.
 
 # B. Pertanyaan tentang fitur autocomplete
-Ini bagian yang paling penting untuk kamu kuasai karena merupakan kontribusimu.
-
 5. Bagaimana cara kerja autocomplete pada aplikasi kalian?
 
 Autocomplete bekerja dengan mengambil prefix dari input pengguna, kemudian membandingkannya dengan key yang tersimpan di Red-Black Tree. Kata yang memiliki awalan sesuai input akan dimasukkan ke daftar saran dan ditampilkan kepada pengguna.
