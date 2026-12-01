@@ -1,7 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <SDL.h>
-#include "EasterEgg.hpp"
+#include "EasterEggs.hpp"
 #include "../libs/imgui/imgui.h"
 #include "../libs/imgui/imgui_impl_sdl2.h"
 #include "../libs/imgui/imgui_impl_sdlrenderer2.h"
@@ -143,16 +143,12 @@ int main(int argc, char* argv[]) {
         SDL_RenderPresent(renderer);
     }
 
-    // 5. Cleanup Easter Egg
-    imageMeme.shutdown();
-    audioEgg.shutdown();
-
-    // 6. Cleanup Memori & Subsistem
+    // 5. Cleanup Memori & Subsistem
     ImGui_ImplSDLRenderer2_Shutdown();
     ImGui_ImplSDL2_Shutdown();
     ImGui::DestroyContext();
 
-    // 7. Cleanup SDL
+    // 6. Cleanup SDL
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
