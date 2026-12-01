@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <SDL.h>
+#include "EasterEgg.hpp"
 #include "../libs/imgui/imgui.h"
 #include "../libs/imgui/imgui_impl_sdl2.h"
 #include "../libs/imgui/imgui_impl_sdlrenderer2.h"
@@ -20,7 +21,7 @@ int main(int argc, char* argv[]) {
     (void)argv;
 
     // 1. Inisialisasi SDL2 beserta subsistem Audio untuk gimmick efek suara (.wav)
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER | SDL_INIT_GAMECONTROLLER) != 0) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) != 0) {
         std::cerr << "Error SDL_Init: " << SDL_GetError() << std::endl;
         return -1;
     }
@@ -54,6 +55,7 @@ int main(int argc, char* argv[]) {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
+    (void)io;
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
     // Konfigurasi skala font HiDPI agar teks tajam & mudah dibaca di layar resolusi tinggi
@@ -141,11 +143,16 @@ int main(int argc, char* argv[]) {
         SDL_RenderPresent(renderer);
     }
 
-    // 5. Cleanup Memori & Subsistem
+    // 5. Cleanup Easter Egg
+    imageMeme.shutdown();
+    audioEgg.shutdown();
+
+    // 6. Cleanup Memori & Subsistem
     ImGui_ImplSDLRenderer2_Shutdown();
     ImGui_ImplSDL2_Shutdown();
     ImGui::DestroyContext();
 
+    // 7. Cleanup SDL
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
