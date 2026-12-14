@@ -823,24 +823,19 @@ bool RbtInspectorTree::search(const std::string& key,
                               EasterEgg*& outGimmick,
                               Color* outNodeColor) const {
     std::string norm = normalizeKey(key);
-    if (norm.empty()) return false;
+    RbtVisualNode* roots[2] = { nullptr, root };
+    RbtVisualNode* curr = roots[!norm.empty()];
 
-    RbtVisualNode* curr = root;
-    while (curr != nullptr) {
-        if (norm == curr->key) {
-            outTranslation = curr->translation;
-            outGimmick = curr->gimmick;
-            if (outNodeColor != nullptr) {
-                *outNodeColor = curr->color;
-            }
-            return true;
-        } else if (norm < curr->key) {
-            curr = curr->left;
-        } else {
-            curr = curr->right;
-        }
+    while (curr != nullptr && norm != curr->key) {
+        RbtVisualNode* nextChild[2] = { curr->right, curr->left };
+        curr = nextChild[norm < curr->key];
     }
-    return false;
+
+    return curr != nullptr &&
+           (outTranslation = curr->translation,
+            outGimmick = curr->gimmick,
+            (outNodeColor != nullptr && (*outNodeColor = curr->color, true)),
+            true);
 }
 
 void RbtInspectorTree::collectPrefixInOrder(RbtVisualNode* node,

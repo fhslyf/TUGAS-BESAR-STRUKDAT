@@ -265,20 +265,13 @@ public:
         std::string targetLower = toLower(key);
         Node* curr = root;
 
-        while (curr != nullptr) {
-            std::string currLower = toLower(curr->key);
-
-            if (targetLower == currLower) {
-                outTranslation = curr->translation;
-                outGimmick = curr->gimmick;
-                return true;
-            } else if (targetLower < currLower) {
-                curr = curr->left;
-            } else {
-                curr = curr->right;
-            }
+        while (curr != nullptr && targetLower != toLower(curr->key)) {
+            Node* nextChild[2] = { curr->right, curr->left };
+            curr = nextChild[targetLower < toLower(curr->key)];
         }
-        return false;
+
+        return curr != nullptr &&
+               (outTranslation = curr->translation, outGimmick = curr->gimmick, true);
     }
 };
 
